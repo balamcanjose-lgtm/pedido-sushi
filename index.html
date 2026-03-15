@@ -1,0 +1,205 @@
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Pedido de Sushi</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#af98ee;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+.izquierda{
+width:60%;
+background:#b9baf8;
+text-align:center;
+padding:40px;
+}
+
+.imagen-sushi{
+width:90%;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.derecha{
+width:40%;
+background:#f2f2f2;
+padding:40px;
+}
+
+h2{
+text-align:center;
+color:#474ae6;
+}
+
+.precio{
+text-align:center;
+font-size:22px;
+color:#474ae6;
+margin-bottom:20px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+}
+
+label{
+margin-top:15px;
+font-weight:bold;
+}
+
+input, select{
+padding:8px;
+margin-top:5px;
+}
+
+button{
+margin-top:20px;
+padding:10px;
+background:#474ae6;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#212374;
+}
+
+.sushis{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:20px 0;
+}
+
+.sushi{
+text-align:center;
+}
+
+.sushi img{
+width:100px;
+height:70px;
+object-fit:cover;
+border-radius:8px;
+box-shadow:0px 2px 6px rgba(0,0,0,0.3);
+cursor:pointer;
+}
+
+.sushi p{
+margin-top:5px;
+font-size:14px;
+font-weight:bold;
+color:#474ae6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="izquierda">
+
+<img class="imagen-sushi" src="IMG/Sushi.png">
+
+</div>
+
+<div class="derecha">
+
+<h2>Realiza tu pedido de Sushi</h2>
+
+<div class="precio">
+Todos los rollos a $145.00
+</div>
+
+<div class="sushis">
+
+<div class="sushi">
+<img src="IMG/California.png" alt="California Roll">
+<p>California Roll</p>
+</div>
+
+<div class="sushi">
+<img src="IMG/Dragon.png" alt="Dragon Roll">
+<p>Dragon Roll</p>
+</div>
+
+<div class="sushi">
+<img src="IMG/Philadelphia.png" alt="Philadelphia Roll">
+<p>Philadelphia Roll</p>
+</div>
+
+</div>
+
+<form id="pedidoForm">
+
+<label>Tipo de Sushi</label>
+
+<select id="sushi">
+<option>California Roll</option>
+<option>Dragon Roll</option>
+<option>Philadelphia Roll</option>
+</select>
+
+<label>Nombre</label>
+<input type="text" placeholder="Nombre" id="nombre" required>
+
+<label>Dirección</label>
+<input type="text" placeholder="Dirección" id="direccion" required>
+
+<label>Teléfono</label>
+<input type="text" placeholder="Teléfono" id="telefono" required>
+
+<button>Enviar Pedido</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+const url = "https://script.google.com/macros/s/AKfycbxj-6IcpMPIRk1L6dBaRJ3q6eb6JvXvuVlmyRToWOM2Wa7bfATJDK-LvBsPnfTofp-V/exec";
+
+document.getElementById("pedidoForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const datos = {
+sushi: document.getElementById("sushi").value,
+nombre: document.getElementById("nombre").value,
+direccion: document.getElementById("direccion").value,
+telefono: document.getElementById("telefono").value
+};
+
+fetch(url,{
+method:"POST",
+body: JSON.stringify(datos)
+})
+.then(res => res.text())
+.then(data=>{
+alert("Pedido de sushi enviado correctamente");
+document.getElementById("pedidoForm").reset();
+});
+
+});
+
+</script>
+
+</body>
+</html>
+ 
